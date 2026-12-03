@@ -245,13 +245,18 @@ function renderMap() {
   const filtered = filteredReports();
   const heat = $("#heat-toggle").dataset.active === "1";
   for (const r of filtered) {
-    const clr = { bajo: "#d99898", medio: "#b96b6b", alto: "#874b4b" }[r.risk];
-    const mark = L.circleMarker([r.lat, r.lon], {
-      radius: 9,
-      color: "white",
-      weight: 2,
-      fillColor: clr,
-      fillOpacity: 1,
+    const risk = ["bajo", "medio", "alto"].includes(r.risk)
+      ? r.risk
+      : "";
+    const letter = { bajo: "B", medio: "M", alto: "A" }[risk] || "?";
+    const mark = L.marker([r.lat, r.lon], {
+      icon: L.divIcon({
+        className: "risk-marker",
+        html: `<span class="risk-symbol risk-${risk}">${letter}</span>`,
+        iconSize: [22, 22],
+        iconAnchor: [11, 11],
+      }),
+      title: `Riesgo ${riskText(r.risk)}`,
     }).addTo(layer);
     const summary = `<strong>${escapeHtml(r.category)}</strong><br>${escapeHtml(r.description.slice(0, 150))}<br>${escapeHtml(r.district)}<br>${dateText(r.created_at)}<br>Riesgo ${riskText(r.risk)} · ${r.verification}<br>${r.confirmations} confirmaciones`;
     const btn = document.createElement("button");
