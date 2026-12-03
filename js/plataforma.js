@@ -325,6 +325,12 @@ async function searchLocation() {
   };
   let coords = presets[place.toLowerCase()];
   if (!coords) {
+    const searchButton = $("#search-place");
+    searchButton.disabled = true;
+    searchButton.textContent = "Buscando...";
+    searchButton.setAttribute("aria-busy", "true");
+    feedback("Buscando ubicación...");
+
     try {
       const result = await fetch(
         "https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pe&q=" +
@@ -333,7 +339,13 @@ async function searchLocation() {
       );
       const data = await result.json();
       if (data[0]) coords = [Number(data[0].lat), Number(data[0].lon)];
-    } catch {}
+    } catch {
+      // Se conserva el tratamiento de ubicaciones no encontradas.
+    } finally {
+      searchButton.disabled = false;
+      searchButton.textContent = "Buscar zona";
+      searchButton.removeAttribute("aria-busy");
+    }
   }
   if (coords && map) {
     map.setView(coords, 14);
