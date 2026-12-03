@@ -273,6 +273,46 @@ textarea {
   font-size: 11px;
   z-index: 400;
 }
+.maplegend > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.risk-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.risk-bajo {
+  background: #d99898;
+  color: #151515;
+}
+
+.risk-medio {
+  background: #b96b6b;
+  color: #151515;
+}
+
+.risk-alto {
+  background: #874b4b;
+  color: #ffffff;
+}
+
+.risk-marker {
+  background: transparent;
+  border: none;
+}
+
 .fineprint {
   font-size: 12px;
 }
